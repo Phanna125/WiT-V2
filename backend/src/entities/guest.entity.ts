@@ -40,6 +40,9 @@ export class Guest {
   @Column({ type: 'text', nullable: true })
   notes: string;
 
+  @Column({ name: 'ang_pao', type: 'decimal', precision: 10, scale: 2, default: 0 })
+  angPao: number;
+
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
 }

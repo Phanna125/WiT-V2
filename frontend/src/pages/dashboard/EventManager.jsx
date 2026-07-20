@@ -116,12 +116,19 @@ function EventFormModal({ event, onSave, onClose }) {
             <input className="form-input" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Grand Ballroom" /></div>
           <div className="form-group"><label className="form-label">Full Address</label>
             <input className="form-input" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
+          <div className="form-group"><label className="form-label">Google Maps Link (Auto-extracts coordinates)</label>
+            <input className="form-input" placeholder="Paste Google Maps URL here (e.g. contains @lat,lng)" onChange={(e) => {
+              const url = e.target.value;
+              const match = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+              if (match) setForm({ ...form, latitude: match[1], longitude: match[2] });
+            }} />
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 'var(--space-md)' }}>
             <div className="form-group"><label className="form-label">Latitude</label>
               <input className="form-input" type="number" step="any" value={form.latitude} onChange={(e) => setForm({ ...form, latitude: e.target.value })} /></div>
             <div className="form-group"><label className="form-label">Longitude</label>
               <input className="form-input" type="number" step="any" value={form.longitude} onChange={(e) => setForm({ ...form, longitude: e.target.value })} /></div>
-            <div className="form-group"><label className="form-label">Order</label>
+            <div className="form-group"><label className="form-label">Event Order</label>
               <input className="form-input" type="number" value={form.eventOrder} onChange={(e) => setForm({ ...form, eventOrder: parseInt(e.target.value) || 0 })} /></div>
           </div>
           <div className="form-group"><label className="form-label">Color</label>

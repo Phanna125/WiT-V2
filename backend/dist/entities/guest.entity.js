@@ -23,6 +23,7 @@ let Guest = class Guest {
     tableNumber;
     plusOneAllowed;
     notes;
+    angPao;
     createdAt;
 };
 exports.Guest = Guest;
@@ -70,6 +71,10 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", String)
 ], Guest.prototype, "notes", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'ang_pao', type: 'decimal', precision: 10, scale: 2, default: 0 }),
+    __metadata("design:type", Number)
+], Guest.prototype, "angPao", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)({ name: 'created_at' }),
     __metadata("design:type", Date)

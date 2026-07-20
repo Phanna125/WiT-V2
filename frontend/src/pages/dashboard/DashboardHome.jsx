@@ -34,8 +34,8 @@ export default function DashboardHome() {
   return (
     <div>
       <motion.h2 initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
-        style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: 'var(--space-xl)' }}>
-        <span className="gradient-text">Wedding Overview</span>
+        style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, marginBottom: 'var(--space-xl)', color: 'var(--text-primary)' }}>
+        Wedding Overview
       </motion.h2>
 
       {/* Stat Cards */}
@@ -54,8 +54,8 @@ export default function DashboardHome() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-lg)', marginBottom: 'var(--space-2xl)' }}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
           className="glass-card" style={{ padding: 'var(--space-xl)' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', marginBottom: 'var(--space-lg)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <DollarSign size={20} color="var(--color-brand-pink)" /> Budget Summary
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 500, marginBottom: 'var(--space-lg)', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-primary)' }}>
+            <DollarSign size={20} color="var(--accent)" /> Budget Summary
           </h3>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-md)' }}>
@@ -91,7 +91,7 @@ export default function DashboardHome() {
         {/* Who-Paid-What */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
           className="glass-card" style={{ padding: 'var(--space-xl)' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', marginBottom: 'var(--space-lg)' }}>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 500, marginBottom: 'var(--space-lg)', color: 'var(--text-primary)' }}>
             Who Paid What
           </h3>
 
@@ -122,8 +122,8 @@ export default function DashboardHome() {
       {stats.eventStats && stats.eventStats.length > 0 && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
           className="glass-card" style={{ padding: 'var(--space-xl)' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', marginBottom: 'var(--space-lg)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Calendar size={20} color="var(--color-brand-pink)" /> RSVP by Event
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 500, marginBottom: 'var(--space-lg)', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-primary)' }}>
+            <Calendar size={20} color="var(--accent)" /> RSVP by Event
           </h3>
 
           <table className="data-table">

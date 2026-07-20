@@ -1,23 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Minimalist Flowty Theme Palette */
-  --bg-primary: #FBFBFA;
-  --bg-secondary: #F4F3F0;
+  /* Premium Editorial Light Palette */
+  --bg-primary: #FAFAF8;
+  --bg-secondary: #FDFBF7;
   --bg-card: #FFFFFF;
-  --bg-glass: rgba(251, 251, 250, 0.85);
+  --bg-glass: rgba(253, 251, 247, 0.85);
   
-  --text-primary: #17191D;
-  --text-secondary: #525666;
-  --text-muted: #8E92A3;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8A8A;
   
-  --border-color: rgba(23, 25, 29, 0.12);
+  --border-color: rgba(26, 26, 26, 0.1);
   
-  --accent: #17191D; /* Primary accent is charcoal for stark contrast */
-  --accent-light: #525666;
+  --accent: #1A1A1A; /* Charcoal */
+  --accent-light: #4A4A4A;
   
-  /* Brand accents retained for specific moments */
-  --color-brand-pink: #ff2b85;
+  --color-brand-pink: #D96C4A; /* Terracotta as the main accent */
+  --color-champagne: #F2EBE1;
+  --color-sage: #9CAD98;
+  --color-gold: #C9A96E;
   
   /* Fluid Typography */
   --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
@@ -30,8 +32,8 @@
   --font-size-4xl: clamp(4.5rem, 3.5rem + 6vw, 8rem);
 
   /* Typography Families */
-  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -168,13 +170,13 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--gradient-primary);
+  background: var(--accent);
   color: white;
-  box-shadow: 0 4px 15px rgba(255, 43, 133, 0.3);
+  box-shadow: 0 4px 15px rgba(26, 26, 26, 0.15);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(0, 229, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(26, 26, 26, 0.25);
   transform: translateY(-1px);
   color: white;
 }
@@ -182,12 +184,12 @@ a:hover {
 .btn-secondary {
   background: transparent;
   color: var(--accent);
-  border: 1.5px solid var(--accent);
+  border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background: var(--accent);
-  color: white;
+  background: var(--border-color);
+  color: var(--accent);
 }
 
 .btn-ghost {
@@ -196,17 +198,17 @@ a:hover {
 }
 
 .btn-ghost:hover {
-  background: var(--border-color);
+  background: rgba(26, 26, 26, 0.05);
   color: var(--text-primary);
 }
 
 .btn-danger {
-  background: var(--color-error);
+  background: var(--color-brand-pink);
   color: white;
 }
 
 .btn-danger:hover {
-  background: #D32F2F;
+  background: #C4553A;
 }
 
 .btn-sm {
@@ -233,30 +235,31 @@ a:hover {
 
 .form-label {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: var(--space-xs);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 .form-input {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
   font-family: var(--font-body);
   font-size: 0.9375rem;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
   outline: none;
   transition: all var(--transition-fast);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.01);
 }
 
 .form-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.1);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--text-primary);
 }
 
 .form-input::placeholder {
@@ -270,7 +273,7 @@ textarea.form-input {
 
 select.form-input {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23737373' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%231a1a1a' viewBox='0 0 16 16'%3E%3Cpath d='M3.204 5h9.592L8 10.481 3.204 5z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   padding-right: 2.5rem;

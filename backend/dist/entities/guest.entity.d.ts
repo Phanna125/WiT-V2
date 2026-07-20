@@ -10,5 +10,6 @@ export declare class Guest {
     tableNumber: string;
     plusOneAllowed: boolean;
     notes: string;
+    angPao: number;
     createdAt: Date;
 }

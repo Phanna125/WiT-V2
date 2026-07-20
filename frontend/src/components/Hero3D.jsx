@@ -138,10 +138,10 @@ function DeviceMorph({ isMobile }) {
             
             if (screenMaterialRef.current) {
               let targetTexture = heroTexture;
-              // Swap textures exactly halfway through the spins (0.15 and 0.35) when the phone is facing away
-              if (progress >= 0.15 && progress < 0.35) {
+              // Swap textures exactly halfway through the spins (0.20 and 0.50) when the phone is facing away
+              if (progress >= 0.20 && progress < 0.50) {
                 targetTexture = seatingTexture;
-              } else if (progress >= 0.35) {
+              } else if (progress >= 0.50) {
                 targetTexture = budgetTexture;
               }
               if (screenMaterialRef.current.map !== targetTexture) {
@@ -153,45 +153,80 @@ function DeviceMorph({ isMobile }) {
         }
       });
   
-      // Rotation Spin 1 (Hero -> Section 2): 0.10 to 0.20
+      // Intro slight drift (0.00 to 0.10)
       tl.to(iphoneRef.current.rotation, {
+        y: -0.5,
+        x: 0.2,
+        ease: 'none',
+        duration: 0.10
+      }, 0.0)
+      
+      // Rotation Spin 1 (Hero -> Section 2): 0.10 to 0.30
+      .to(iphoneRef.current.rotation, {
         x: 0.08,
         y: -2 * Math.PI - 0.25,
         z: -0.05,
         ease: 'power3.inOut',
-        duration: 0.10
+        duration: 0.20
       }, 0.10)
       // Depth Effect: Pull back into the screen during the spin
       .to(iphoneRef.current.position, {
         z: -1.2,
         ease: 'sine.inOut',
-        duration: 0.05
+        duration: 0.10
       }, 0.10)
       .to(iphoneRef.current.position, {
         z: 0,
         ease: 'sine.inOut',
-        duration: 0.05
-      }, 0.15)
+        duration: 0.10
+      }, 0.20)
       
-      // Rotation Spin 2 (Section 2 -> Section 3): 0.30 to 0.40
+      // Feature 1 Idle Drift (0.30 to 0.40)
+      .to(iphoneRef.current.rotation, {
+        y: -2 * Math.PI - 0.45,
+        x: 0.12,
+        ease: 'none',
+        duration: 0.10
+      }, 0.30)
+      .to(iphoneRef.current.position, {
+        y: 0.1,
+        ease: 'none',
+        duration: 0.10
+      }, 0.30)
+      
+      // Rotation Spin 2 (Section 2 -> Section 3): 0.40 to 0.60
       .to(iphoneRef.current.rotation, {
         x: 0.15,
         y: -4 * Math.PI - 0.3,
         z: 0.05,
         ease: 'power3.inOut',
-        duration: 0.10
-      }, 0.30)
+        duration: 0.20
+      }, 0.40)
       // Depth Effect 2
       .to(iphoneRef.current.position, {
         z: -1.2,
+        y: 0, // reset y
         ease: 'sine.inOut',
-        duration: 0.05
-      }, 0.30)
+        duration: 0.10
+      }, 0.40)
       .to(iphoneRef.current.position, {
         z: 0,
         ease: 'sine.inOut',
-        duration: 0.05
-      }, 0.35)
+        duration: 0.10
+      }, 0.50)
+      
+      // Feature 2 Idle Drift (0.60 to 0.80)
+      .to(iphoneRef.current.rotation, {
+        y: -4 * Math.PI - 0.5,
+        x: 0.2,
+        ease: 'none',
+        duration: 0.20
+      }, 0.60)
+      .to(iphoneRef.current.position, {
+        y: -0.2,
+        ease: 'none',
+        duration: 0.20
+      }, 0.60)
       
       // Scale down and pull back to disappear completely before the Guest Section enters
       .to(iphoneRef.current.scale, {
@@ -200,12 +235,12 @@ function DeviceMorph({ isMobile }) {
         z: 0,
         ease: 'power2.in',
         duration: 0.05
-      }, 0.60)
+      }, 0.80)
       .to(iphoneRef.current.position, {
         z: -2,
         ease: 'power2.in',
         duration: 0.05
-      }, 0.60)
+      }, 0.80)
       
       // CRITICAL: Force the timeline to have exactly a 1.0 duration.
       // This ensures that our absolute times (like 0.60) perfectly map to scroll progress percentages.

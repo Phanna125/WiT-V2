@@ -55,8 +55,8 @@ export default function DashboardLayout() {
         <div style={{ padding: 'var(--space-xl)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
             <img src="/logo.png" alt="WedPlan Logo" style={{ height: '30px', width: 'auto', objectFit: 'contain' }} />
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 700 }}>
-              <span className="gradient-text">WedPlan</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+              WedPlan
             </span>
           </div>
         </div>
@@ -80,9 +80,10 @@ export default function DashboardLayout() {
                 display: 'flex', alignItems: 'center', gap: 'var(--space-sm)',
                 padding: '10px 16px', borderRadius: 'var(--radius-md)',
                 marginBottom: '2px', textDecoration: 'none', fontSize: '0.9375rem',
-                fontWeight: isActive ? 600 : 400,
+                fontWeight: isActive ? 500 : 400,
                 color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
-                background: isActive ? 'rgba(183,110,121,0.08)' : 'transparent',
+                background: isActive ? 'var(--bg-card)' : 'transparent',
+                boxShadow: isActive ? 'var(--shadow-sm)' : 'none',
                 transition: 'all var(--transition-fast)',
               })}
             >
@@ -121,7 +122,7 @@ export default function DashboardLayout() {
             <button className="btn btn-icon btn-ghost" onClick={() => setSidebarOpen(!sidebarOpen)}>
               {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600 }}>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 500, color: 'var(--text-primary)' }}>
               {currentWedding?.title || 'Dashboard'}
             </h1>
           </div>
@@ -168,8 +169,8 @@ function EmptyState({ onCreateWedding }) {
       <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200 }}>
         <Heart size={80} color="var(--color-brand-light)" style={{ marginBottom: 'var(--space-xl)' }} />
       </motion.div>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', marginBottom: 'var(--space-md)' }}>
-        Welcome to <span className="gradient-text">WedPlan</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, marginBottom: 'var(--space-md)', color: 'var(--text-primary)' }}>
+        Welcome to WedPlan
       </h2>
       <p style={{ color: 'var(--text-secondary)', marginBottom: 'var(--space-xl)', maxWidth: '400px', margin: '0 auto var(--space-xl)' }}>
         Create your first wedding to start planning the perfect day.
@@ -196,8 +197,8 @@ function CreateWeddingModal({ onClose, onCreate }) {
       <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
         className="glass-card" style={{ width: '100%', maxWidth: '500px', padding: 'var(--space-2xl)', background: 'var(--bg-secondary)' }}
         onClick={(e) => e.stopPropagation()}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: 'var(--space-xl)' }}>
-          <span className="gradient-text">Create Your Wedding</span>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 500, marginBottom: 'var(--space-xl)', color: 'var(--text-primary)' }}>
+          Create Your Wedding
         </h2>
 
         <form onSubmit={handleSubmit}>

@@ -78,6 +78,7 @@ export default function GuestManager() {
                 {guest.email && <span>✉️ {guest.email}</span>}
                 {guest.tableNumber && <span>🪑 Table {guest.tableNumber}</span>}
                 {guest.dietaryRestrictions && <span>🍽️ {guest.dietaryRestrictions}</span>}
+                {guest.angPao ? <span style={{ color: '#2ecc71', fontWeight: 600 }}>💵 ${guest.angPao}</span> : null}
               </div>
             </div>
 
@@ -128,12 +129,13 @@ function GuestFormModal({ guest, onSave, onClose }) {
     tableNumber: guest?.tableNumber || '',
     dietaryRestrictions: guest?.dietaryRestrictions || '',
     plusOneAllowed: guest?.plusOneAllowed || false,
+    angPao: guest?.angPao || '',
     notes: guest?.notes || '',
   });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(form);
+    onSave({ ...form, angPao: form.angPao ? parseFloat(form.angPao) : 0 });
   };
 
   return (
@@ -185,10 +187,17 @@ function GuestFormModal({ guest, onSave, onClose }) {
             <input className="form-input" value={form.dietaryRestrictions}
               onChange={(e) => setForm({ ...form, dietaryRestrictions: e.target.value })} />
           </div>
-          <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
-            <input type="checkbox" id="plusOne" checked={form.plusOneAllowed}
-              onChange={(e) => setForm({ ...form, plusOneAllowed: e.target.checked })} />
-            <label htmlFor="plusOne" style={{ fontSize: '0.875rem' }}>Allow plus-one</label>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-md)' }}>
+            <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginTop: '24px' }}>
+              <input type="checkbox" id="plusOne" checked={form.plusOneAllowed}
+                onChange={(e) => setForm({ ...form, plusOneAllowed: e.target.checked })} />
+              <label htmlFor="plusOne" style={{ fontSize: '0.875rem' }}>Allow plus-one</label>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Ang Pao / ចំណងដៃ ($)</label>
+              <input className="form-input" type="number" step="0.01" value={form.angPao}
+                onChange={(e) => setForm({ ...form, angPao: e.target.value })} />
+            </div>
           </div>
           <div className="form-group">
             <label className="form-label">Notes</label>

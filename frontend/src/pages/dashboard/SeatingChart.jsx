@@ -6,7 +6,7 @@ import { useWeddingStore } from '../../store/useStore';
 const SHAPES = ['ROUND', 'RECTANGLE', 'SQUARE'];
 
 export default function SeatingChart() {
-  const { currentWedding, seatingTables, guests, fetchSeatingTables, fetchGuests, createSeatingTable, updateSeatingTable, deleteSeatingTable } = useWeddingStore();
+  const { currentWedding, seatingTables, guests, fetchSeatingTables, fetchGuests, createSeatingTable, updateSeatingTable, deleteSeatingTable, updateGuest } = useWeddingStore();
   const [showForm, setShowForm] = useState(false);
   const [dragging, setDragging] = useState(null);
   const canvasRef = useRef(null);
@@ -46,6 +46,65 @@ export default function SeatingChart() {
     return guests.filter((g) => g.tableNumber === tableName);
   };
 
+  const unassignedGuests = guests.filter(g => !g.tableNumber);
+
+  const handleGuestDragStart = (e, guestId) => {
+    e.dataTransfer.setData('guestId', guestId);
+  };
+
+  const handleTableDrop = async (e, tableName) => {
+    e.preventDefault();
+    const guestId = e.dataTransfer.getData('guestId');
+    if (guestId) {
+      const guest = guests.find(g => g.id === parseInt(guestId));
+      if (guest && guest.tableNumber !== tableName) {
+        await updateGuest(currentWedding.id, guest.id, { ...guest, tableNumber: tableName });
+      }
+    }
+  };
+
+  const renderChairs = (table, tableGuests) => {
+    const chairs = [];
+    const capacity = table.capacity;
+    const isRound = table.shape === 'ROUND';
+    
+    for (let i = 0; i < capacity; i++) {
+      const isOccupied = i < tableGuests.length;
+      let style = {};
+      
+      if (isRound) {
+        const angle = (i / capacity) * 2 * Math.PI - Math.PI / 2;
+        const radius = 68; // 60 is table radius, +8 for gap
+        style = {
+          position: 'absolute',
+          top: `calc(50% + ${Math.sin(angle) * radius}px - 8px)`,
+          left: `calc(50% + ${Math.cos(angle) * radius}px - 8px)`,
+        };
+      } else {
+        const w = 160, h = 120;
+        const p = 2*w + 2*h;
+        const dist = (i / capacity) * p;
+        if (dist < w) { style = { top: '-16px', left: `${dist}px` }; }
+        else if (dist < w + h) { style = { right: '-16px', top: `${dist - w}px` }; }
+        else if (dist < 2*w + h) { style = { bottom: '-16px', right: `${dist - (w + h)}px` }; }
+        else { style = { left: '-16px', bottom: `${dist - (2*w + h)}px` }; }
+      }
+
+      chairs.push(
+        <div key={i} title={isOccupied ? tableGuests[i].fullName : 'Empty Seat'} style={{
+          ...style,
+          width: '16px', height: '16px',
+          borderRadius: '50%',
+          background: isOccupied ? 'var(--accent)' : 'var(--bg-secondary)',
+          border: `2px solid ${isOccupied ? 'var(--accent)' : 'var(--border-color)'}`,
+          boxShadow: 'var(--shadow-sm)',
+          transition: 'all 0.2s',
+        }} />
+      );
+    }
+    return chairs;
+  };
+
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-xl)', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
@@ -53,81 +112,97 @@ export default function SeatingChart() {
         <button className="btn btn-primary" onClick={() => setShowForm(true)}><Plus size={16} /> Add Table</button>
       </div>
 
-      {/* Drag-and-drop canvas */}
-      <div ref={canvasRef} style={{
-        position: 'relative', minHeight: '500px', background: 'var(--bg-secondary)',
-        borderRadius: 'var(--radius-lg)', border: '2px dashed var(--border-color)',
-        overflow: 'hidden', marginBottom: 'var(--space-xl)',
-      }}>
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-          color: 'var(--text-muted)', fontSize: '0.875rem', opacity: seatingTables.length > 0 ? 0 : 0.5 }}>
-          Drag tables to arrange them
+      <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: 'var(--space-lg)', marginBottom: 'var(--space-xl)' }}>
+        {/* Unassigned Guests Sidebar */}
+        <div className="glass-card" style={{ padding: 'var(--space-md)', maxHeight: '600px', overflowY: 'auto' }}>
+          <h3 style={{ fontSize: '1rem', marginBottom: 'var(--space-md)', fontWeight: 600 }}>Unassigned Guests</h3>
+          {unassignedGuests.length === 0 ? (
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>All guests are seated!</p>
+          ) : (
+            unassignedGuests.map(g => (
+              <div key={g.id} draggable onDragStart={(e) => handleGuestDragStart(e, g.id)}
+                style={{
+                  padding: 'var(--space-sm) var(--space-md)', background: 'var(--bg-card)', 
+                  marginBottom: '8px', borderRadius: 'var(--radius-sm)', cursor: 'grab', 
+                  fontSize: '0.875rem', border: '1px solid var(--border-color)',
+                  display: 'flex', alignItems: 'center'
+                }}>
+                <GripVertical size={14} style={{ marginRight: '8px', opacity: 0.3 }} />
+                {g.fullName}
+              </div>
+            ))
+          )}
         </div>
 
-        {seatingTables.map((table) => {
-          const tableGuests = getGuestsAtTable(table.tableName);
-          const isRound = table.shape === 'ROUND';
-          const size = isRound ? 120 : (table.shape === 'RECTANGLE' ? 160 : 120);
+        {/* Drag-and-drop canvas */}
+        <div ref={canvasRef} style={{
+          position: 'relative', minHeight: '600px', background: 'var(--bg-secondary)',
+          borderRadius: 'var(--radius-lg)', border: '2px dashed var(--border-color)',
+          overflow: 'hidden',
+        }}>
+          <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
+            color: 'var(--text-muted)', fontSize: '0.875rem', opacity: seatingTables.length > 0 ? 0 : 0.5 }}>
+            Drag tables here, then drag guests onto tables
+          </div>
 
-          return (
-            <motion.div
-              key={table.id}
-              drag
-              dragMomentum={false}
-              onDragStart={(e) => handleDragStart(e, table)}
-              onDragEnd={(e, info) => handleDragEnd(e, table, info)}
-              initial={{ x: table.positionX || 50, y: table.positionY || 50 }}
-              style={{
-                position: 'absolute', cursor: 'grab',
-                width: table.shape === 'RECTANGLE' ? '160px' : '120px',
-                textAlign: 'center',
-              }}
-              whileDrag={{ scale: 1.05, cursor: 'grabbing', zIndex: 10 }}
-            >
-              <div style={{
-                width: table.shape === 'RECTANGLE' ? '160px' : '120px',
-                height: '120px',
-                borderRadius: isRound ? '50%' : 'var(--radius-lg)',
-                background: 'linear-gradient(135deg, rgba(183,110,121,0.1), rgba(201,169,110,0.1))',
-                border: `2px solid ${dragging === table.id ? 'var(--color-brand-pink)' : 'var(--border-color)'}`,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                transition: 'border-color var(--transition-fast)',
-                boxShadow: dragging === table.id ? 'var(--shadow-lg)' : 'var(--shadow-sm)',
-              }}>
-                <p style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--accent)' }}>{table.tableName}</p>
-                <p style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
-                  {tableGuests.length}/{table.capacity}
-                </p>
-              </div>
+          {seatingTables.map((table) => {
+            const tableGuests = getGuestsAtTable(table.tableName);
+            const isRound = table.shape === 'ROUND';
 
-              {/* Delete button */}
-              <button onClick={() => handleDelete(table.id)}
+            return (
+              <motion.div
+                key={table.id}
+                drag
+                dragMomentum={false}
+                onDragStart={(e) => handleDragStart(e, table)}
+                onDragEnd={(e, info) => handleDragEnd(e, table, info)}
+                initial={{ x: table.positionX || 50, y: table.positionY || 50 }}
                 style={{
-                  position: 'absolute', top: '-8px', right: '-8px',
-                  width: '24px', height: '24px', borderRadius: '50%',
-                  background: 'var(--color-error)', color: 'white',
-                  border: 'none', cursor: 'pointer', display: 'flex',
-                  alignItems: 'center', justifyContent: 'center', fontSize: '12px',
-                }}>
-                <X size={12} />
-              </button>
-
-              {/* Guest names */}
-              {tableGuests.length > 0 && (
-                <div style={{ marginTop: '4px', maxWidth: '140px' }}>
-                  {tableGuests.slice(0, 3).map((g) => (
-                    <div key={g.id} style={{ fontSize: '0.625rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {g.fullName}
-                    </div>
-                  ))}
-                  {tableGuests.length > 3 && (
-                    <div style={{ fontSize: '0.625rem', color: 'var(--accent)' }}>+{tableGuests.length - 3} more</div>
-                  )}
+                  position: 'absolute', cursor: 'grab',
+                  width: table.shape === 'RECTANGLE' ? '160px' : '120px',
+                  textAlign: 'center',
+                }}
+                whileDrag={{ scale: 1.05, cursor: 'grabbing', zIndex: 10 }}
+              >
+                <div 
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => handleTableDrop(e, table.tableName)}
+                  style={{
+                    width: table.shape === 'RECTANGLE' ? '160px' : '120px',
+                    height: '120px',
+                    borderRadius: isRound ? '50%' : 'var(--radius-lg)',
+                    background: 'var(--bg-card)',
+                    border: `2px solid ${dragging === table.id ? 'var(--accent)' : 'var(--border-color)'}`,
+                    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                    transition: 'border-color var(--transition-fast)',
+                    boxShadow: dragging === table.id ? 'var(--shadow-lg)' : 'var(--shadow-sm)',
+                    position: 'relative' // For chair positioning
+                  }}>
+                  <p style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--text-primary)' }}>{table.tableName}</p>
+                  <p style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
+                    {tableGuests.length}/{table.capacity}
+                  </p>
+                  
+                  {/* Chairs */}
+                  {renderChairs(table, tableGuests)}
                 </div>
-              )}
-            </motion.div>
-          );
-        })}
+
+                {/* Delete button */}
+                <button onClick={() => handleDelete(table.id)}
+                  style={{
+                    position: 'absolute', top: '-16px', right: '-16px',
+                    width: '24px', height: '24px', borderRadius: '50%',
+                    background: 'var(--color-error)', color: 'white',
+                    border: 'none', cursor: 'pointer', display: 'flex',
+                    alignItems: 'center', justifyContent: 'center', fontSize: '12px',
+                    zIndex: 20
+                  }}>
+                  <X size={12} />
+                </button>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Table List */}

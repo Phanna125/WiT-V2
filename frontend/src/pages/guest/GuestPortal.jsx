@@ -109,7 +109,7 @@ function HeroSection({ wedding, guest }) {
   return (
     <div style={{
       minHeight: '85vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-      background: 'linear-gradient(180deg, #FFF8F0 0%, #F7E7CE 40%, #FFF8F0 100%)',
+      background: 'linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%)',
       textAlign: 'center', padding: 'var(--space-2xl) var(--space-lg)', position: 'relative', overflow: 'hidden',
     }}>
       <div style={{
@@ -130,11 +130,11 @@ function HeroSection({ wedding, guest }) {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 8vw, 3.5rem)', fontWeight: 700, lineHeight: 1.1, marginBottom: 'var(--space-md)' }}
+          style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3rem, 10vw, 5rem)', fontWeight: 500, lineHeight: 1.1, marginBottom: 'var(--space-md)', color: 'var(--text-primary)' }}
         >
-          <span className="gradient-text">{wedding.groomName || 'Groom'}</span>
-          <span style={{ display: 'block', fontFamily: 'var(--font-script)', fontSize: '0.5em', color: 'var(--color-brand-pink)', margin: '0.3em 0' }}>&amp;</span>
-          <span className="gradient-text">{wedding.brideName || 'Bride'}</span>
+          {wedding.groomName || 'Groom'}
+          <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: '0.6em', color: 'var(--accent-light)', fontStyle: 'italic', margin: '0.1em 0' }}>and</span>
+          {wedding.brideName || 'Bride'}
         </motion.h1>
 
         {weddingDate && (
@@ -228,8 +228,8 @@ function NavPills({ active, onChange }) {
                 padding: '8px 14px', borderRadius: 'var(--radius-lg)',
                 border: 'none', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
                 fontSize: '0.6875rem', fontWeight: 600, fontFamily: 'var(--font-body)',
-                background: isActive ? 'linear-gradient(135deg, var(--color-brand-pink), var(--color-brand-purple))' : 'transparent',
-                color: isActive ? 'white' : 'var(--text-secondary)',
+                background: isActive ? 'var(--text-primary)' : 'transparent',
+                color: isActive ? 'var(--bg-primary)' : 'var(--text-secondary)',
                 transition: 'all var(--transition-base)',
               }}
             >
@@ -293,8 +293,8 @@ function TimelineSection({ events }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{ paddingTop: 'var(--space-2xl)' }}>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textAlign: 'center', marginBottom: 'var(--space-2xl)' }}>
-        <span className="gradient-text">Wedding Schedule</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, textAlign: 'center', marginBottom: 'var(--space-2xl)', color: 'var(--text-primary)' }}>
+        Wedding Schedule
       </h2>
 
       <div style={{ position: 'relative', paddingLeft: '40px' }}>
@@ -401,8 +401,8 @@ function RsvpSection({ events, rsvps, token, guest, onUpdate }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{ paddingTop: 'var(--space-2xl)' }}>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textAlign: 'center', marginBottom: 'var(--space-md)' }}>
-        <span className="gradient-text">RSVP</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, textAlign: 'center', marginBottom: 'var(--space-md)', color: 'var(--text-primary)' }}>
+        RSVP
       </h2>
       <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: 'var(--space-2xl)', fontSize: '0.9375rem' }}>
         Please let us know which events you'll attend
@@ -494,8 +494,8 @@ function AngPaoSection({ qrCodes }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{ paddingTop: 'var(--space-2xl)' }}>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textAlign: 'center', marginBottom: 'var(--space-md)' }}>
-        <span className="gradient-text">Digital Ang Pao</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, textAlign: 'center', marginBottom: 'var(--space-md)', color: 'var(--text-primary)' }}>
+        Digital Gift
       </h2>
       <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: 'var(--space-2xl)', fontSize: '0.9375rem' }}>
         Send your blessings digitally 🧧
@@ -617,8 +617,8 @@ function AudioSection({ wedding, guest }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{ paddingTop: 'var(--space-2xl)' }}>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textAlign: 'center', marginBottom: 'var(--space-md)' }}>
-        <span className="gradient-text">Audio Guestbook</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, textAlign: 'center', marginBottom: 'var(--space-md)', color: 'var(--text-primary)' }}>
+        Audio Guestbook
       </h2>
       <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: 'var(--space-2xl)', fontSize: '0.9375rem' }}>
         Leave a voice message for the couple 🎤
@@ -711,8 +711,8 @@ function MediaSection({ wedding, guest }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{ paddingTop: 'var(--space-2xl)' }}>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textAlign: 'center', marginBottom: 'var(--space-md)' }}>
-        <span className="gradient-text">Photo & Video Hub</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, textAlign: 'center', marginBottom: 'var(--space-md)', color: 'var(--text-primary)' }}>
+        Photo & Video Hub
       </h2>
       <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: 'var(--space-2xl)', fontSize: '0.9375rem' }}>
         Share your captured moments 📸
@@ -775,8 +775,8 @@ function MapSection({ events }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{ paddingTop: 'var(--space-2xl)' }}>
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textAlign: 'center', marginBottom: 'var(--space-2xl)' }}>
-        <span className="gradient-text">Venue Map</span>
+      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, textAlign: 'center', marginBottom: 'var(--space-2xl)', color: 'var(--text-primary)' }}>
+        Venue Map
       </h2>
 
       {eventsWithLocation.length > 0 ? eventsWithLocation.map((event, i) => (

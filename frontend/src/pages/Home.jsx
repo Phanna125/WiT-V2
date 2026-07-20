@@ -162,7 +162,7 @@ export default function Home() {
       <div className="scroll-sections" style={{ position: 'relative', zIndex: 10, pointerEvents: 'none' }}>
         
         {/* Section 1: Hero */}
-        <section id="section-hero" className="container" style={{ height: '100vh', display: 'flex', alignItems: 'center', pointerEvents: 'auto', position: 'relative' }}>
+        <section id="section-hero" className="container" style={{ height: '150vh', display: 'flex', alignItems: 'center', pointerEvents: 'auto', position: 'relative' }}>
           
           <div style={{ flex: '1 1 500px', maxWidth: '600px' }}>
             <motion.h1 initial="hidden" animate="visible" variants={fadeUp} style={{ fontSize: '5rem', fontWeight: '800', lineHeight: '1.05', letterSpacing: '-0.04em', fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: '2rem' }}>
@@ -202,7 +202,7 @@ export default function Home() {
         </section>
 
         {/* Section 2: Feature 1 (Interactive Seating / Stress Reducer) */}
-        <section id="section-feature-1" className="container" style={{ height: '100vh', display: 'flex', alignItems: 'center', pointerEvents: 'auto' }}>
+        <section id="section-feature-1" className="container" style={{ height: '250vh', display: 'flex', alignItems: 'center', pointerEvents: 'auto' }}>
           <div style={{ flex: '1 1 500px', maxWidth: '600px' }}>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp}>
               <h2 style={{ fontSize: '5rem', fontWeight: '800', lineHeight: '1.05', letterSpacing: '-0.04em', fontFamily: 'var(--font-display)', color: '#ffffff', marginBottom: '1.5rem' }}>
