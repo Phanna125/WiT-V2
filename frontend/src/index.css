@@ -1070,3 +1070,24 @@ select.form-input {
     font-size: 0.7rem;
   }
 }
+
+
+/* Guest Portal Responsive Variables */
+:root {
+  --overlay-padding: 6rem 4rem;
+  --overlay-padding-timeline: 3rem;
+  --overlay-font-size-title: 2.5rem;
+  --overlay-font-size-body: 1.25rem;
+  --gift-portal-padding: 3rem 2rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --overlay-padding: 4rem 1.5rem;
+    --overlay-padding-timeline: 2rem 1rem;
+    --overlay-font-size-title: 1.75rem;
+    --overlay-font-size-body: 1rem;
+    --gift-portal-padding: 2rem 1rem;
+  }
+}
+
