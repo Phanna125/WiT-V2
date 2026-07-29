@@ -183,4 +183,5 @@ WiT-V2/
 
 ## License
 
-This project is unlicensed and proprietary.
+This project is the bracnh of PNML gruop . 
+CEO founder by Phanna Phal.
