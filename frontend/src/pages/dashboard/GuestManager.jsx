@@ -20,13 +20,18 @@ export default function GuestManager() {
   );
 
   const handleSave = async (guestData) => {
-    if (editingGuest) {
-      await updateGuest(currentWedding.id, editingGuest.id, guestData);
-    } else {
-      await createGuest(currentWedding.id, guestData);
+    try {
+      if (editingGuest) {
+        await updateGuest(currentWedding.id, editingGuest.id, guestData);
+      } else {
+        await createGuest(currentWedding.id, guestData);
+      }
+      await fetchGuests(currentWedding.id);
+      setShowForm(false);
+      setEditingGuest(null);
+    } catch (err) {
+      alert(err.message || 'Failed to save guest');
     }
-    setShowForm(false);
-    setEditingGuest(null);
   };
 
   const handleDelete = async (id) => {

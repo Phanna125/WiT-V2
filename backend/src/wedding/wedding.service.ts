@@ -98,6 +98,7 @@ export class WeddingService {
       tableNumber: data.tableNumber ?? guest.tableNumber,
       plusOneAllowed: data.plusOneAllowed ?? guest.plusOneAllowed,
       notes: data.notes ?? guest.notes,
+      angPao: data.angPao ?? guest.angPao,
     });
     return this.guestRepo.save(guest);
   }

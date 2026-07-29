@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Plus, Edit2, Trash2, Clock, MapPin, X } from 'lucide-react';
 import { useWeddingStore } from '../../store/useStore';
+import InteractiveMapPicker from '../../components/InteractiveMapPicker';
 
 export default function EventManager() {
   const { currentWedding, events, fetchEvents, createEvent, updateEvent, deleteEvent } = useWeddingStore();
@@ -13,13 +14,18 @@ export default function EventManager() {
   }, [currentWedding]);
 
   const handleSave = async (eventData) => {
-    if (editingEvent) {
-      await updateEvent(currentWedding.id, editingEvent.id, eventData);
-    } else {
-      await createEvent(currentWedding.id, eventData);
+    try {
+      if (editingEvent) {
+        await updateEvent(currentWedding.id, editingEvent.id, eventData);
+      } else {
+        await createEvent(currentWedding.id, eventData);
+      }
+      await fetchEvents(currentWedding.id);
+      setShowForm(false);
+      setEditingEvent(null);
+    } catch (err) {
+      alert(err.message || 'Failed to save event');
     }
-    setShowForm(false);
-    setEditingEvent(null);
   };
 
   const handleDelete = async (id) => {
@@ -71,18 +77,48 @@ export default function EventManager() {
       )}
 
       <AnimatePresence>
-        {showForm && <EventFormModal event={editingEvent} onSave={handleSave} onClose={() => { setShowForm(false); setEditingEvent(null); }} />}
+        {showForm && (
+          <EventFormModal
+            event={editingEvent}
+            currentWedding={currentWedding}
+            onSave={handleSave}
+            onClose={() => { setShowForm(false); setEditingEvent(null); }}
+          />
+        )}
       </AnimatePresence>
     </div>
   );
 }
 
-function EventFormModal({ event, onSave, onClose }) {
+function EventFormModal({ event, currentWedding, onSave, onClose }) {
+  const formatForInput = (dateStr) => {
+    if (!dateStr) return '';
+    try {
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return dateStr.slice(0, 16);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const hours = String(d.getHours()).padStart(2, '0');
+      const mins = String(d.getMinutes()).padStart(2, '0');
+      return `${year}-${month}-${day}T${hours}:${mins}`;
+    } catch (e) {
+      return dateStr.slice(0, 16);
+    }
+  };
+
   const [form, setForm] = useState({
-    name: event?.name || '', description: event?.description || '', location: event?.location || '',
-    address: event?.address || '', startTime: event?.startTime?.slice(0, 16) || '', endTime: event?.endTime?.slice(0, 16) || '',
-    eventOrder: event?.eventOrder || 0, latitude: event?.latitude || '', longitude: event?.longitude || '',
-    icon: event?.icon || 'calendar', color: event?.color || '#D4A373',
+    name: event?.name || '',
+    description: event?.description || '',
+    location: event?.location || '',
+    address: event?.address || '',
+    startTime: formatForInput(event?.startTime),
+    endTime: formatForInput(event?.endTime),
+    eventOrder: event?.eventOrder || 0,
+    latitude: event?.latitude || '',
+    longitude: event?.longitude || '',
+    icon: event?.icon || 'calendar',
+    color: event?.color || '#D4A373',
   });
 
   const handleSubmit = (e) => {
@@ -95,7 +131,7 @@ function EventFormModal({ event, onSave, onClose }) {
       style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200, padding: 'var(--space-lg)' }}
       onClick={onClose}>
       <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }}
-        className="glass-card" style={{ width: '100%', maxWidth: '550px', padding: 'var(--space-2xl)', background: 'var(--bg-secondary)', maxHeight: '90vh', overflowY: 'auto' }}
+        className="glass-card" style={{ width: '100%', maxWidth: '600px', padding: 'var(--space-2xl)', background: 'var(--bg-secondary)', maxHeight: '90vh', overflowY: 'auto' }}
         onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-xl)' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>{event ? 'Edit Event' : 'Add Event'}</h2>
@@ -112,17 +148,25 @@ function EventFormModal({ event, onSave, onClose }) {
             <div className="form-group"><label className="form-label">End Time</label>
               <input type="datetime-local" className="form-input" value={form.endTime} onChange={(e) => setForm({ ...form, endTime: e.target.value })} /></div>
           </div>
-          <div className="form-group"><label className="form-label">Location Name</label>
-            <input className="form-input" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Grand Ballroom" /></div>
-          <div className="form-group"><label className="form-label">Full Address</label>
-            <input className="form-input" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
-          <div className="form-group"><label className="form-label">Google Maps Link (Auto-extracts coordinates)</label>
-            <input className="form-input" placeholder="Paste Google Maps URL here (e.g. contains @lat,lng)" onChange={(e) => {
-              const url = e.target.value;
-              const match = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-              if (match) setForm({ ...form, latitude: match[1], longitude: match[2] });
-            }} />
-          </div>
+          
+          {/* Interactive Map & Choice Selector */}
+          <InteractiveMapPicker
+            currentWedding={currentWedding}
+            locationName={form.location}
+            address={form.address}
+            latitude={form.latitude}
+            longitude={form.longitude}
+            onChange={(mapData) => {
+              setForm({
+                ...form,
+                location: mapData.location,
+                address: mapData.address,
+                latitude: mapData.latitude,
+                longitude: mapData.longitude,
+              });
+            }}
+          />
+
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 'var(--space-md)' }}>
             <div className="form-group"><label className="form-label">Latitude</label>
               <input className="form-input" type="number" step="any" value={form.latitude} onChange={(e) => setForm({ ...form, latitude: e.target.value })} /></div>

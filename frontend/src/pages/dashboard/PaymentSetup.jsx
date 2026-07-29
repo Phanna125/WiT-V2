@@ -12,8 +12,13 @@ export default function PaymentSetup() {
   }, [currentWedding]);
 
   const handleSave = async (data) => {
-    await createPaymentQrCode(currentWedding.id, data);
-    setShowForm(false);
+    try {
+      await createPaymentQrCode(currentWedding.id, data);
+      await fetchPaymentQrCodes(currentWedding.id);
+      setShowForm(false);
+    } catch (err) {
+      alert(err.message || 'Failed to save payment method');
+    }
   };
 
   return (

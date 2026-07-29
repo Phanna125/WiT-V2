@@ -28,14 +28,19 @@ export default function BudgetDashboard() {
   const budgetCap = currentWedding?.budgetCap || 0;
 
   const handleSave = async (data) => {
-    if (editingItem) {
-      await updateBudgetItem(currentWedding.id, editingItem.id, data);
-    } else {
-      await createBudgetItem(currentWedding.id, data);
+    try {
+      if (editingItem) {
+        await updateBudgetItem(currentWedding.id, editingItem.id, data);
+      } else {
+        await createBudgetItem(currentWedding.id, data);
+      }
+      await fetchBudgetItems(currentWedding.id);
+      setShowForm(false);
+      setEditingItem(null);
+      fetchStats(currentWedding.id);
+    } catch (err) {
+      alert(err.message || 'Failed to save budget item');
     }
-    setShowForm(false);
-    setEditingItem(null);
-    fetchStats(currentWedding.id);
   };
 
   const handleDelete = async (id) => {

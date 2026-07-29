@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Lock, User, ArrowRight } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, Sparkles } from 'lucide-react';
 import { useAuthStore } from '../../store/useStore';
 
 export default function RegisterPage() {
@@ -28,145 +28,213 @@ export default function RegisterPage() {
   };
 
   return (
-    <div style={{
-      minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'radial-gradient(circle at 80% 50%, rgba(129, 140, 248, 0.12) 0%, rgba(0, 0, 0, 0) 65%), #000000',
-      padding: 'var(--space-lg)', position: 'relative', overflow: 'hidden',
-    }}>
-      {/* Decorative background circles */}
-      <div style={{
-        position: 'absolute', top: '10%', right: '10%',
-        width: '400px', height: '400px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255,179,193,0.03) 0%, transparent 70%)',
-        filter: 'blur(40px)',
-        pointerEvents: 'none'
-      }} />
-      <div style={{
-        position: 'absolute', bottom: '10%', left: '10%',
-        width: '500px', height: '500px', borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(212,175,55,0.03) 0%, transparent 70%)',
-        filter: 'blur(40px)',
-        pointerEvents: 'none'
-      }} />
-
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#FAF7F2',
+        backgroundImage: 'radial-gradient(rgba(255, 83, 118, 0.15) 15%, transparent 16%), radial-gradient(rgba(78, 205, 196, 0.15) 15%, transparent 16%)',
+        backgroundSize: '48px 48px',
+        backgroundPosition: '0 0, 24px 24px',
+        padding: 'var(--space-lg)',
+        position: 'relative',
+        fontFamily: "'Fredoka', 'Outfit', sans-serif",
+      }}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: 0.4 }}
         style={{ width: '100%', maxWidth: '420px', position: 'relative', zIndex: 1 }}
       >
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}
+            initial={{ scale: 0.8 }}
+            animate={{ scale: 1 }}
+            style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}
           >
-            {/* WiT Monogram replacing logo image */}
-            <div style={{ 
-              fontSize: '2.5rem', 
-              fontWeight: '800', 
-              color: '#ffffff', 
-              fontFamily: 'var(--font-display)', 
-              letterSpacing: '-0.04em'
-            }}>
-              WiT
-            </div>
+            <img
+              src="/logo.png"
+              alt="WiT Cartoon Logo"
+              style={{
+                height: '64px',
+                width: 'auto',
+                objectFit: 'contain',
+                borderRadius: '16px',
+                border: '3px solid #1C1917',
+                boxShadow: '4px 4px 0px #1C1917',
+                background: '#FFFFFF',
+                padding: '4px 10px',
+              }}
+            />
           </motion.div>
-          <h1 style={{
-            fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700,
-            marginBottom: '0.5rem', color: '#ffffff'
-          }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '0.25rem', color: '#1C1917' }}>
             Begin Your Journey
           </h1>
-          <p style={{ color: '#a1a1aa', fontSize: '1rem', fontFamily: 'var(--font-body)' }}>
-            Create your orchestration center
+          <p style={{ color: '#78716C', fontSize: '0.95rem', fontWeight: 600 }}>
+            Create your wedding plan account
           </p>
         </div>
 
-        <div style={{ 
-          background: 'rgba(255, 255, 255, 0.03)', 
-          backdropFilter: 'blur(24px)', 
-          WebkitBackdropFilter: 'blur(24px)',
-          border: '1px solid rgba(255, 255, 255, 0.1)', 
-          borderRadius: '24px', 
-          padding: '2.5rem',
-          boxShadow: '0 30px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)'
-        }}>
+        <div
+          style={{
+            background: '#FFFFFF',
+            border: '3.5px solid #1C1917',
+            borderRadius: '24px',
+            padding: '2.25rem',
+            boxShadow: '6px 6px 0px #1C1917, 0 15px 35px rgba(0,0,0,0.05)',
+          }}
+        >
           <form onSubmit={handleSubmit}>
             {error && (
-              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} style={{
-                background: 'rgba(244, 67, 54, 0.1)', border: '1px solid rgba(244, 67, 54, 0.2)',
-                borderRadius: '12px', padding: '1rem',
-                marginBottom: '1.5rem', color: '#ffb3c1', fontSize: '0.875rem', textAlign: 'center'
-              }}>
+              <div
+                style={{
+                  background: '#FFE5EC',
+                  border: '2.5px solid #1C1917',
+                  boxShadow: '3px 3px 0px #1C1917',
+                  borderRadius: '12px',
+                  padding: '0.85rem',
+                  marginBottom: '1.25rem',
+                  color: '#FF4757',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  textAlign: 'center',
+                }}
+              >
                 {error}
-              </motion.div>
+              </div>
             )}
 
-            <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#a1a1aa', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }} htmlFor="reg-name">Full Name</label>
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label
+                style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#1C1917', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}
+                htmlFor="reg-name"
+              >
+                Full Name
+              </label>
               <div style={{ position: 'relative' }}>
-                <User size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#71717a' }} />
-                <input id="reg-name" type="text" placeholder="Your full name"
-                  value={fullName} onChange={(e) => setFullName(e.target.value)} required 
-                  style={{ 
-                    width: '100%', padding: '1rem 1rem 1rem 44px', fontFamily: 'var(--font-body)',
-                    fontSize: '1rem', color: '#ffffff', background: 'rgba(0, 0, 0, 0.3)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '12px',
-                    outline: 'none', transition: 'all 0.2s ease'
+                <User
+                  size={18}
+                  style={{
+                    position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)',
+                    color: '#1C1917',
                   }}
-                  onFocus={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'; e.target.style.background = 'rgba(0, 0, 0, 0.5)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.background = 'rgba(0, 0, 0, 0.3)'; }}
+                />
+                <input
+                  id="reg-name"
+                  type="text"
+                  placeholder="Your full name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  required
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 0.85rem 0.85rem 44px',
+                    fontFamily: "'Fredoka', sans-serif",
+                    fontWeight: 600,
+                    fontSize: '0.95rem',
+                    color: '#1C1917',
+                    background: '#FFFFFF',
+                    border: '3px solid #1C1917',
+                    borderRadius: '14px',
+                    boxShadow: '3px 3px 0px #1C1917',
+                    outline: 'none',
+                  }}
                 />
               </div>
             </div>
 
-            <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#a1a1aa', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }} htmlFor="reg-email">Email</label>
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label
+                style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#1C1917', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}
+                htmlFor="reg-email"
+              >
+                Email Address
+              </label>
               <div style={{ position: 'relative' }}>
-                <Mail size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#71717a' }} />
-                <input id="reg-email" type="email" placeholder="you@example.com"
-                  value={email} onChange={(e) => setEmail(e.target.value)} required 
-                  style={{ 
-                    width: '100%', padding: '1rem 1rem 1rem 44px', fontFamily: 'var(--font-body)',
-                    fontSize: '1rem', color: '#ffffff', background: 'rgba(0, 0, 0, 0.3)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '12px',
-                    outline: 'none', transition: 'all 0.2s ease'
+                <Mail
+                  size={18}
+                  style={{
+                    position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)',
+                    color: '#1C1917',
                   }}
-                  onFocus={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'; e.target.style.background = 'rgba(0, 0, 0, 0.5)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.background = 'rgba(0, 0, 0, 0.3)'; }}
+                />
+                <input
+                  id="reg-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 0.85rem 0.85rem 44px',
+                    fontFamily: "'Fredoka', sans-serif",
+                    fontWeight: 600,
+                    fontSize: '0.95rem',
+                    color: '#1C1917',
+                    background: '#FFFFFF',
+                    border: '3px solid #1C1917',
+                    borderRadius: '14px',
+                    boxShadow: '3px 3px 0px #1C1917',
+                    outline: 'none',
+                  }}
                 />
               </div>
             </div>
 
-            <div style={{ marginBottom: '2rem' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#a1a1aa', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }} htmlFor="reg-password">Password</label>
+            <div style={{ marginBottom: '1.75rem' }}>
+              <label
+                style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#1C1917', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}
+                htmlFor="reg-password"
+              >
+                Password
+              </label>
               <div style={{ position: 'relative' }}>
-                <Lock size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#71717a' }} />
-                <input id="reg-password" type="password" placeholder="At least 6 characters"
-                  value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} 
-                  style={{ 
-                    width: '100%', padding: '1rem 1rem 1rem 44px', fontFamily: 'var(--font-body)',
-                    fontSize: '1rem', color: '#ffffff', background: 'rgba(0, 0, 0, 0.3)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '12px',
-                    outline: 'none', transition: 'all 0.2s ease'
+                <Lock
+                  size={18}
+                  style={{
+                    position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)',
+                    color: '#1C1917',
                   }}
-                  onFocus={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'; e.target.style.background = 'rgba(0, 0, 0, 0.5)'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'; e.target.style.background = 'rgba(0, 0, 0, 0.3)'; }}
+                />
+                <input
+                  id="reg-password"
+                  type="password"
+                  placeholder="At least 6 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 0.85rem 0.85rem 44px',
+                    fontFamily: "'Fredoka', sans-serif",
+                    fontWeight: 600,
+                    fontSize: '0.95rem',
+                    color: '#1C1917',
+                    background: '#FFFFFF',
+                    border: '3px solid #1C1917',
+                    borderRadius: '14px',
+                    boxShadow: '3px 3px 0px #1C1917',
+                    outline: 'none',
+                  }}
                 />
               </div>
             </div>
 
-            <button type="submit" disabled={loading}
-              style={{ 
-                width: '100%', background: '#ffffff', color: '#000000', padding: '1rem', 
-                borderRadius: '12px', fontSize: '1rem', fontWeight: '600', border: 'none', 
-                cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', 
-                gap: '0.5rem', transition: 'all 0.2s ease', boxShadow: '0 4px 15px rgba(255,255,255,0.1)'
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn btn-primary"
+              style={{
+                width: '100%',
+                padding: '0.9rem',
+                fontSize: '1rem',
+                justifyContent: 'center',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.02)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(255,255,255,0.2)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(255,255,255,0.1)'; }}
             >
               {loading ? 'Creating Account...' : 'Create Account'}
               {!loading && <ArrowRight size={18} />}
@@ -174,11 +242,16 @@ export default function RegisterPage() {
           </form>
         </div>
 
-        <p style={{ textAlign: 'center', marginTop: '2rem', color: '#a1a1aa', fontSize: '0.9375rem' }}>
-          Already have an account? <Link to="/login" style={{ fontWeight: 600, color: '#ffffff', textDecoration: 'none' }}>Sign in</Link>
+        <p style={{ textAlign: 'center', marginTop: '1.5rem', color: '#78716C', fontSize: '0.9rem', fontWeight: 600 }}>
+          Already have an account?{' '}
+          <Link to="/login" style={{ fontWeight: 700, color: '#FF5376', textDecoration: 'underline' }}>
+            Sign in
+          </Link>
         </p>
-        <p style={{ textAlign: 'center', marginTop: '1rem' }}>
-          <Link to="/" style={{ color: '#71717a', textDecoration: 'none', fontSize: '0.85rem' }}>← Back to Home</Link>
+        <p style={{ textAlign: 'center', marginTop: '0.75rem' }}>
+          <Link to="/" style={{ color: '#1C1917', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700 }}>
+            ← Back to Home
+          </Link>
         </p>
       </motion.div>
     </div>

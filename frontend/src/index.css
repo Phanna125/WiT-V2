@@ -1,25 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Premium Editorial Light Palette */
-  --bg-primary: #FAFAF8;
-  --bg-secondary: #FDFBF7;
+  /* Premium Cartoon / Luxury Pop Theme Default Palette */
+  --bg-primary: #FAF7F2;
+  --bg-secondary: #FFFDF9;
   --bg-card: #FFFFFF;
-  --bg-glass: rgba(253, 251, 247, 0.85);
+  --bg-glass: rgba(255, 253, 249, 0.95);
   
-  --text-primary: #1A1A1A;
+  --text-primary: #1C1917;
   --text-secondary: #4A4A4A;
-  --text-muted: #8A8A8A;
+  --text-muted: #78716C;
   
-  --border-color: rgba(26, 26, 26, 0.1);
+  --border-color: #1C1917;
   
-  --accent: #1A1A1A; /* Charcoal */
-  --accent-light: #4A4A4A;
+  --accent: #FF5376; /* Coral Rose */
+  --accent-light: #FF85A1;
   
-  --color-brand-pink: #D96C4A; /* Terracotta as the main accent */
-  --color-champagne: #F2EBE1;
-  --color-sage: #9CAD98;
-  --color-gold: #C9A96E;
+  --color-brand-pink: #FF5376;
+  --color-champagne: #FFF0F5;
+  --color-sage: #06D6A0;
+  --color-gold: #FFD166;
   
   /* Fluid Typography */
   --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
@@ -32,8 +32,8 @@
   --font-size-4xl: clamp(4.5rem, 3.5rem + 6vw, 8rem);
 
   /* Typography Families */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Fredoka', 'Outfit', sans-serif;
+  --font-body: 'Fredoka', 'Outfit', sans-serif;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -46,23 +46,23 @@
   --space-4xl: 6rem;
 
   /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Subtle Shadows for Light Theme */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.04);
+  /* Premium Cartoon Dual Shadows */
+  --shadow-sm: 3px 3px 0px #1C1917;
+  --shadow-md: 4px 4px 0px #1C1917, 0 8px 20px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 5px 5px 0px #1C1917, 0 12px 28px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 8px 8px 0px #1C1917, 0 16px 36px rgba(0, 0, 0, 0.08);
+  --shadow-glass: 5px 5px 0px #1C1917;
 
   /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-base: 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-slow: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
   --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -1090,4 +1090,436 @@ select.form-input {
     --gift-portal-padding: 2rem 1rem;
   }
 }
+
+/* ==========================================================================
+   🎨 PREMIUM CARTOON / LUXURY POP DESIGN THEME FOR DASHBOARD & GUEST PORTAL
+   ========================================================================== */
+
+.cartoon-dashboard {
+  --cartoon-bg: #FAF7F2;
+  --cartoon-card: #FFFFFF;
+  --cartoon-black: #1C1917;
+  --cartoon-pink: #FF5376;
+  --cartoon-yellow: #FFD166;
+  --cartoon-cyan: #4ECDC4;
+  --cartoon-purple: #9D4EDD;
+  --cartoon-green: #06D6A0;
+  --cartoon-orange: #FF9F1C;
+  --cartoon-blue: #3A86EF;
+  --cartoon-border: 3px solid #1C1917;
+  --cartoon-shadow: 5px 5px 0px #1C1917, 0 10px 25px rgba(0, 0, 0, 0.05);
+  --cartoon-shadow-hover: 8px 8px 0px #1C1917, 0 14px 32px rgba(0, 0, 0, 0.08);
+  --cartoon-shadow-active: 2px 2px 0px #1C1917;
+  --cartoon-radius: 20px;
+  --cartoon-font-title: 'Fredoka', 'Outfit', cursive, sans-serif;
+  --cartoon-font-body: 'Fredoka', 'Outfit', sans-serif;
+
+  background-color: var(--cartoon-bg) !important;
+  background-image: 
+    radial-gradient(rgba(255, 83, 118, 0.15) 15%, transparent 16%),
+    radial-gradient(rgba(78, 205, 196, 0.15) 15%, transparent 16%) !important;
+  background-size: 48px 48px !important;
+  background-position: 0 0, 24px 24px !important;
+  color: var(--cartoon-black) !important;
+  font-family: var(--cartoon-font-body) !important;
+}
+
+/* Sidebar in Premium Cartoon Theme */
+.cartoon-dashboard .dashboard-sidebar {
+  background: #FFFDF9 !important;
+  border-right: 3.5px solid #1C1917 !important;
+  box-shadow: 5px 0 0px #1C1917, 0 10px 30px rgba(0,0,0,0.04) !important;
+}
+
+.cartoon-dashboard .dashboard-sidebar nav a {
+  border: 2px solid transparent !important;
+  border-radius: 14px !important;
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 600 !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  color: #1C1917 !important;
+}
+
+.cartoon-dashboard .dashboard-sidebar nav a:hover {
+  background: #FFEBF0 !important;
+  border: 2px solid #1C1917 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 3px 3px 0px #1C1917 !important;
+}
+
+.cartoon-dashboard .dashboard-sidebar nav a.active {
+  background: linear-gradient(135deg, #FFD166 0%, #FFC107 100%) !important;
+  border: 3px solid #1C1917 !important;
+  box-shadow: 4px 4px 0px #1C1917, 0 6px 16px rgba(255, 209, 102, 0.25) !important;
+  color: #1C1917 !important;
+  font-weight: 700 !important;
+  transform: translate(-2px, -2px) !important;
+}
+
+/* Header in Premium Cartoon Theme */
+.cartoon-dashboard header {
+  background: rgba(255, 253, 249, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 3.5px solid #1C1917 !important;
+  box-shadow: 0 5px 0px #1C1917, 0 8px 20px rgba(0,0,0,0.03) !important;
+}
+
+.cartoon-dashboard header h1, 
+.cartoon-dashboard h1,
+.cartoon-dashboard h2, 
+.cartoon-dashboard h3, 
+.cartoon-dashboard h4 {
+  font-family: var(--cartoon-font-title) !important;
+  font-weight: 700 !important;
+  color: #1C1917 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Cards & Containers in Premium Cartoon Theme */
+.cartoon-dashboard .glass-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%) !important;
+  border: 3.5px solid #1C1917 !important;
+  border-radius: var(--cartoon-radius) !important;
+  box-shadow: var(--cartoon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.cartoon-dashboard .glass-card:hover {
+  transform: translate(-3px, -3px) !important;
+  box-shadow: var(--cartoon-shadow-hover) !important;
+  border-color: #1C1917 !important;
+}
+
+/* Stat Cards */
+.cartoon-dashboard .stat-card {
+  border: 3.5px solid #1C1917 !important;
+  box-shadow: 6px 6px 0px #1C1917, 0 10px 25px rgba(0,0,0,0.05) !important;
+  border-radius: 20px !important;
+  background: #FFFFFF !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.cartoon-dashboard .stat-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 8px !important;
+  background: var(--cartoon-yellow) !important;
+  border-bottom: 2.5px solid #1C1917 !important;
+}
+
+.cartoon-dashboard .stat-card:nth-child(2n)::before {
+  background: var(--cartoon-pink) !important;
+}
+
+.cartoon-dashboard .stat-card:nth-child(3n)::before {
+  background: var(--cartoon-cyan) !important;
+}
+
+.cartoon-dashboard .stat-card:nth-child(4n)::before {
+  background: var(--cartoon-purple) !important;
+}
+
+.cartoon-dashboard .stat-card .stat-value {
+  font-family: var(--cartoon-font-title) !important;
+  font-size: 2.25rem !important;
+  font-weight: 700 !important;
+  color: #1C1917 !important;
+  text-shadow: 2px 2px 0px rgba(255, 209, 102, 0.6) !important;
+}
+
+.cartoon-dashboard .stat-card .stat-label {
+  font-family: var(--cartoon-font-body) !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  color: #1C1917 !important;
+  text-transform: uppercase !important;
+}
+
+/* Buttons in Premium Cartoon Theme */
+.cartoon-dashboard .btn {
+  border: 3px solid #1C1917 !important;
+  box-shadow: 4px 4px 0px #1C1917, 0 4px 12px rgba(0,0,0,0.04) !important;
+  border-radius: 14px !important;
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.cartoon-dashboard .btn:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0px #1C1917, 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+
+.cartoon-dashboard .btn:active {
+  transform: translate(2px, 2px) scale(0.98) !important;
+  box-shadow: 2px 2px 0px #1C1917 !important;
+}
+
+.cartoon-dashboard .btn-primary {
+  background: linear-gradient(135deg, #FF6584 0%, #FF4757 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 4px 4px 0px #1C1917, inset 0 1px 0 rgba(255,255,255,0.3) !important;
+}
+
+.cartoon-dashboard .btn-secondary {
+  background: linear-gradient(135deg, #FFD166 0%, #FFC107 100%) !important;
+  color: #1C1917 !important;
+  box-shadow: 4px 4px 0px #1C1917, inset 0 1px 0 rgba(255,255,255,0.3) !important;
+}
+
+.cartoon-dashboard .btn-ghost {
+  background: #FFF5F7 !important;
+  color: #1C1917 !important;
+}
+
+.cartoon-dashboard .btn-danger {
+  background: linear-gradient(135deg, #FF4757 0%, #D63031 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* Cartoon Theme Toggle Badge Button */
+.cartoon-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #FFD166 0%, #FFC107 100%);
+  border: 2.5px solid #1C1917;
+  box-shadow: 3px 3px 0px #1C1917, inset 0 1px 0 rgba(255,255,255,0.4);
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #1C1917;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cartoon-toggle-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #1C1917, 0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* Form Controls in Premium Cartoon Theme */
+.cartoon-dashboard .form-input {
+  border: 3px solid #1C1917 !important;
+  border-radius: 14px !important;
+  box-shadow: 3px 3px 0px #1C1917 !important;
+  background: #FFFFFF !important;
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 600 !important;
+  color: #1C1917 !important;
+  transition: all 0.15s ease !important;
+}
+
+.cartoon-dashboard .form-input:focus {
+  border-color: #1C1917 !important;
+  box-shadow: 5px 5px 0px #FF6584, 0 4px 15px rgba(255, 101, 132, 0.2) !important;
+  background: #FFFDF9 !important;
+}
+
+.cartoon-dashboard .form-label {
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 700 !important;
+  color: #1C1917 !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Badges in Premium Cartoon Theme */
+.cartoon-dashboard .badge {
+  border: 2px solid #1C1917 !important;
+  box-shadow: 3px 3px 0px #1C1917 !important;
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  padding: 0.35rem 0.85rem !important;
+  font-size: 0.8rem !important;
+  color: #1C1917 !important;
+}
+
+.cartoon-dashboard .badge-success {
+  background: #06D6A0 !important;
+}
+
+.cartoon-dashboard .badge-warning {
+  background: #FFD166 !important;
+}
+
+.cartoon-dashboard .badge-error {
+  background: #FF6584 !important;
+  color: #FFFFFF !important;
+}
+
+.cartoon-dashboard .badge-info {
+  background: #4ECDC4 !important;
+}
+
+/* Data Tables in Premium Cartoon Theme */
+.cartoon-dashboard .data-table {
+  border: 3.5px solid #1C1917 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  box-shadow: 5px 5px 0px #1C1917, 0 10px 25px rgba(0,0,0,0.04) !important;
+  background: #FFFFFF !important;
+}
+
+.cartoon-dashboard .data-table th {
+  background: #FFEBF0 !important;
+  border-bottom: 3px solid #1C1917 !important;
+  color: #1C1917 !important;
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+}
+
+.cartoon-dashboard .data-table td {
+  border-bottom: 2px solid #1C1917 !important;
+  font-family: var(--cartoon-font-body) !important;
+  font-weight: 600 !important;
+}
+
+.cartoon-dashboard .data-table tr:last-child td {
+  border-bottom: none !important;
+}
+
+.cartoon-dashboard .data-table tr:hover td {
+  background: #FFF5F7 !important;
+}
+
+/* Progress Bar in Premium Cartoon Theme */
+.cartoon-dashboard .progress-bar {
+  border: 3px solid #1C1917 !important;
+  height: 20px !important;
+  background: #FFF5F7 !important;
+  border-radius: 9999px !important;
+  box-shadow: 3px 3px 0px #1C1917 !important;
+  overflow: hidden !important;
+}
+
+.cartoon-dashboard .progress-bar .progress-fill {
+  background: linear-gradient(90deg, #FF6584, #FFD166, #06D6A0) !important;
+  border-radius: 9999px !important;
+  border-right: 2px solid #1C1917 !important;
+}
+
+/* ==========================================================================
+   🎨 PREMIUM CARTOON / LUXURY POP THEME FOR GUEST PORTAL
+   ========================================================================== */
+
+.cartoon-guest-portal {
+  --cartoon-bg: #FAF7F2;
+  --cartoon-card: #FFFFFF;
+  --cartoon-black: #1C1917;
+  --cartoon-pink: #FF5376;
+  --cartoon-yellow: #FFD166;
+  --cartoon-cyan: #4ECDC4;
+  --cartoon-purple: #9D4EDD;
+  --cartoon-green: #06D6A0;
+}
+
+/* Guest Overlay Containers in Premium Cartoon Theme */
+.cartoon-guest-portal [style*="backdropFilter"],
+.cartoon-guest-portal [style*="backdrop-filter"],
+.cartoon-guest-portal [style*="background: rgba"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%) !important;
+  border: 3.5px solid #1C1917 !important;
+  border-radius: 24px !important;
+  box-shadow: 6px 6px 0px #1C1917, 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+  color: #1C1917 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.cartoon-guest-portal h1,
+.cartoon-guest-portal h2,
+.cartoon-guest-portal h3,
+.cartoon-guest-portal h4 {
+  font-family: 'Fredoka', cursive, sans-serif !important;
+  font-weight: 700 !important;
+  color: #1C1917 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.cartoon-guest-portal p,
+.cartoon-guest-portal span,
+.cartoon-guest-portal label {
+  font-family: 'Fredoka', sans-serif !important;
+  color: #1C1917 !important;
+}
+
+/* Guest Buttons in Premium Cartoon Theme */
+.cartoon-guest-portal button {
+  border: 3px solid #1C1917 !important;
+  box-shadow: 4px 4px 0px #1C1917, 0 4px 12px rgba(0,0,0,0.04) !important;
+  border-radius: 14px !important;
+  font-family: 'Fredoka', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.cartoon-guest-portal button:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0px #1C1917, 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+
+.cartoon-guest-portal button:active {
+  transform: translate(2px, 2px) scale(0.98) !important;
+  box-shadow: 2px 2px 0px #1C1917 !important;
+}
+
+/* Form Inputs in Guest Portal */
+.cartoon-guest-portal input,
+.cartoon-guest-portal textarea,
+.cartoon-guest-portal select {
+  border: 3px solid #1C1917 !important;
+  border-radius: 14px !important;
+  box-shadow: 3px 3px 0px #1C1917 !important;
+  background: #FFFFFF !important;
+  font-family: 'Fredoka', sans-serif !important;
+  font-weight: 600 !important;
+  color: #1C1917 !important;
+}
+
+.cartoon-guest-portal input:focus,
+.cartoon-guest-portal textarea:focus {
+  border-color: #1C1917 !important;
+  box-shadow: 5px 5px 0px #FF5376, 0 4px 15px rgba(255, 83, 118, 0.2) !important;
+  background: #FFFDF9 !important;
+}
+
+/* Floating Guest Cartoon Toggle Badge */
+.guest-cartoon-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  background: linear-gradient(135deg, #FFD166 0%, #FFC107 100%);
+  border: 2.5px solid #1C1917;
+  box-shadow: 3px 3px 0px #1C1917, inset 0 1px 0 rgba(255,255,255,0.4);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #1C1917;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.guest-cartoon-toggle:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #1C1917, 0 6px 16px rgba(0,0,0,0.06);
+}
+
+
+
 

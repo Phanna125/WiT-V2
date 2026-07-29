@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Sparkles, Crown } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,77 +12,77 @@ export default function FounderPortrait() {
   useEffect(() => {
     if (!imageRef.current || !containerRef.current) return;
 
-    // Initialize state in GSAP (start slightly pulled up)
     gsap.set(imageRef.current, {
-      yPercent: -7.5,
+      yPercent: -5,
       scale: 1,
     });
 
-    // Subtle parallax effect on scroll (-7.5% to +7.5% travel)
     const tl = gsap.to(imageRef.current, {
-      yPercent: 7.5,
+      yPercent: 5,
       ease: 'none',
       scrollTrigger: {
         trigger: containerRef.current,
         start: 'top bottom',
         end: 'bottom top',
         scrub: true,
-      }
+      },
     });
 
     return () => tl.kill();
   }, []);
 
-  const handleMouseEnter = () => {
-    gsap.to(imageRef.current, {
-      scale: 1.05,
-      filter: 'grayscale(80%) contrast(110%)',
-      duration: 0.6,
-      ease: 'power2.out',
-      overwrite: 'auto',
-    });
-  };
-
-  const handleMouseLeave = () => {
-    gsap.to(imageRef.current, {
-      scale: 1.0,
-      filter: 'grayscale(100%) contrast(110%)',
-      duration: 0.6,
-      ease: 'power2.out',
-      overwrite: 'auto',
-    });
-  };
-
   return (
-    <div 
+    <div
       ref={containerRef}
       style={{
         position: 'relative',
         width: '100%',
-        maxWidth: '450px',
-        aspectRatio: '3/4',
+        maxWidth: '420px',
+        aspectRatio: '1/1',
         margin: '0 auto',
+        borderRadius: '24px',
+        border: '3.5px solid #1C1917',
+        boxShadow: '6px 6px 0px #1C1917, 0 15px 35px rgba(0,0,0,0.06)',
+        backgroundColor: '#FFFFFF',
         overflow: 'hidden',
-        borderRadius: '200px 200px 20px 20px', // Sleek arch/pill shape
-        border: '1px solid var(--border-color)',
-        backgroundColor: 'var(--bg-secondary)', // Subtle background if image has transparent parts
       }}
     >
-      <img 
+      <img
         ref={imageRef}
-        src="/Phal_Phanna.png" 
-        alt="Phal Phanna - Founder"
+        src="/Phal_Phanna.png"
+        alt="Phal Phanna - Anime Founder Character"
         style={{
           width: '100%',
-          height: '115%', // Extra height for parallax travel
+          height: '110%',
           objectFit: 'cover',
           objectPosition: 'center top',
-          filter: 'grayscale(100%) contrast(110%)',
-          cursor: 'pointer',
         }}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
       />
+
+      {/* Floating Anime Founder Badge */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '16px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: 'linear-gradient(135deg, #FFD166 0%, #FFC107 100%)',
+          border: '2.5px solid #1C1917',
+          boxShadow: '3px 3px 0px #1C1917',
+          borderRadius: '9999px',
+          padding: '6px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          fontSize: '0.85rem',
+          fontWeight: 800,
+          color: '#1C1917',
+          whiteSpace: 'nowrap',
+          zIndex: 10,
+        }}
+      >
+        <Crown size={16} /> Phal Phanna • Founder
+      </div>
     </div>
   );
 }

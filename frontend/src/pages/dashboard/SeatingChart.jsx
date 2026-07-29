@@ -19,8 +19,13 @@ export default function SeatingChart() {
   }, [currentWedding]);
 
   const handleAddTable = async (tableData) => {
-    await createSeatingTable(currentWedding.id, tableData);
-    setShowForm(false);
+    try {
+      await createSeatingTable(currentWedding.id, tableData);
+      await fetchSeatingTables(currentWedding.id);
+      setShowForm(false);
+    } catch (err) {
+      alert(err.message || 'Failed to create table');
+    }
   };
 
   const handleDelete = async (id) => {

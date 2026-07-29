@@ -86,9 +86,33 @@ function DeviceMorph({ isMobile }) {
           screenMaterialRef.current = child.material;
           return;
         }
-        child.material.roughness = 0.3;
-        child.material.metalness = 0.9;
-        child.material.color = new THREE.Color('#333333');
+        // Elegant Apple Deep Purple Titanium Finish
+        const meshName = (child.name || '').toLowerCase();
+        const matName = (child.material?.name || '').toLowerCase();
+
+        const isGlassOrBezel =
+          meshName.includes('screen') ||
+          meshName.includes('display') ||
+          meshName.includes('glass') ||
+          meshName.includes('bezel') ||
+          meshName.includes('island') ||
+          meshName.includes('sensor') ||
+          matName.includes('screen') ||
+          matName.includes('glass') ||
+          matName.includes('bezel');
+
+        if (isGlassOrBezel) {
+          child.material = child.material.clone();
+          child.material.color = new THREE.Color('#080808');
+          child.material.roughness = 0.05;
+          child.material.metalness = 0.9;
+        } else {
+          // Deep Imperial Purple Titanium Body
+          child.material = child.material.clone();
+          child.material.color = new THREE.Color('#3B225E');
+          child.material.roughness = 0.45; // Satin metallic finish
+          child.material.metalness = 0.85;
+        }
       }
     });
   }, [iphoneScene, heroTexture, seatingTexture, budgetTexture]);
@@ -281,15 +305,15 @@ export default function Hero3D() {
       height: '100vh', 
       zIndex: isMobile ? 1 : 0, // place behind text on mobile viewports
       pointerEvents: 'none',
-      background: 'radial-gradient(circle at 80% 50%, rgba(129, 140, 248, 0.15) 0%, rgba(15, 23, 42, 0) 65%), #000000',
+      background: 'transparent',
       opacity: isMobile ? 0.25 : 1, // watermark opacity on mobile
       transition: 'opacity 0.3s ease'
     }}>
       <Canvas>
         <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={45} />
-        <ambientLight intensity={1.5} />
-        <directionalLight position={[10, 10, 5]} intensity={2.5} color="#ffffff" />
-        <directionalLight position={[-10, 10, -5]} intensity={2} color="#818cf8" />
+        <ambientLight intensity={1.8} />
+        <directionalLight position={[10, 10, 5]} intensity={2.0} color="#ffffff" />
+        <directionalLight position={[-10, 10, -5]} intensity={1.2} color="#C084FC" />
         <Environment preset="city" />
         <Suspense fallback={null}>
           <DeviceMorph isMobile={isMobile} />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, X, Send, CheckCheck, Clock, Lock } from 'lucide-react';
+import { Check, X, Send, CheckCheck, Clock, Sparkles } from 'lucide-react';
 import api from '../../../services/api';
 
 export default function RSVPOverlay({ events, rsvps, token, guest, onUpdate }) {
@@ -40,128 +40,142 @@ export default function RSVPOverlay({ events, rsvps, token, guest, onUpdate }) {
   };
 
   return (
-    <section style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '4rem 1rem',
-      position: 'relative',
-      zIndex: 10,
-    }}>
+    <section
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '4rem 1rem',
+        position: 'relative',
+        zIndex: 10,
+        fontFamily: "'Fredoka', 'Outfit', sans-serif",
+      }}
+    >
       <AnimatePresence mode="wait">
         {!isUnsealed ? (
           <motion.div
             key="seal"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.5, filter: 'blur(10px)' }}
-            transition={{ duration: 0.8 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+            transition={{ duration: 0.4 }}
             style={{ textAlign: 'center', cursor: 'pointer' }}
             onClick={() => setIsUnsealed(true)}
           >
-            <div style={{
-              width: '120px', height: '120px', borderRadius: '50%',
-              background: 'radial-gradient(circle at 30% 30%, #a61c1c, #590000)',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.5)',
-              margin: '0 auto 2rem',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              border: '2px solid rgba(255,255,255,0.1)',
-              position: 'relative'
-            }}>
-              {/* Fake wax seal emblem */}
-              <div style={{
-                width: '90px', height: '90px', borderRadius: '50%',
-                border: '2px dashed rgba(255,255,255,0.3)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: 'var(--font-script)', fontSize: '2.5rem', color: 'rgba(255,255,255,0.8)'
-              }}>
-                W
+            <div
+              style={{
+                width: '110px',
+                height: '110px',
+                borderRadius: '50%',
+                background: '#FF5376',
+                border: '4px solid #1C1917',
+                boxShadow: '6px 6px 0px #1C1917',
+                margin: '0 auto 1.5rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <div
+                style={{
+                  width: '80px',
+                  height: '80px',
+                  borderRadius: '50%',
+                  border: '3px dashed #1C1917',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Sparkles size={36} color="#FFFFFF" />
               </div>
             </div>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: '#fff', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1C1917', marginBottom: '0.25rem' }}>
               Confirm Attendance
             </h3>
-            <p style={{ color: 'rgba(255,255,255,0.6)', marginTop: '0.5rem', fontSize: '0.875rem' }}>
-              Tap to break the seal
+            <p style={{ color: '#78716C', fontWeight: 700, fontSize: '0.9rem' }}>
+              Tap to open the RSVP card
             </p>
           </motion.div>
         ) : (
-          <motion.div 
+          <motion.div
             key="form"
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.4 }}
             style={{
-              background: 'rgba(20, 20, 20, 0.8)',
-              backdropFilter: 'blur(30px)',
-              WebkitBackdropFilter: 'blur(30px)',
-              border: '1px solid #d4af37', // Gold trim for unboxing feel
-              borderRadius: '8px',
-              padding: 'var(--overlay-padding-timeline, 3rem)',
-              maxWidth: '600px',
+              background: '#FFFFFF',
+              border: '3.5px solid #1C1917',
+              borderRadius: '24px',
+              padding: '3rem 2.25rem',
+              maxWidth: '580px',
               width: '100%',
-              boxShadow: '0 40px 80px rgba(0,0,0,0.5)',
-              color: '#fff',
+              boxShadow: '6px 6px 0px #1C1917, 0 15px 35px rgba(0,0,0,0.06)',
+              color: '#1C1917',
             }}
           >
             {submitted ? (
-              <div style={{ textAlign: 'center', padding: '3rem 0' }}>
-                <motion.div animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 0.5 }}>
-                  <CheckCheck size={64} color="#d4af37" style={{ margin: '0 auto' }} />
-                </motion.div>
-                <h2 style={{ fontFamily: 'var(--font-display)', marginTop: '2rem', fontSize: '2rem' }}>Thank You!</h2>
-                <p style={{ opacity: 0.8, marginTop: '0.5rem' }}>Your response has been beautifully recorded.</p>
+              <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+                <CheckCheck size={60} color="#06D6A0" style={{ margin: '0 auto 1rem' }} />
+                <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#1C1917' }}>RSVP Submitted!</h2>
+                <p style={{ color: '#4A4A4A', marginTop: '0.5rem', fontWeight: 600 }}>Your attendance response has been recorded.</p>
               </div>
             ) : (
               <>
-                <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--overlay-font-size-title, 2.5rem)', marginBottom: '0.5rem', color: '#d4af37' }}>RSVP</h2>
-                  <p style={{ opacity: 0.7 }}>We eagerly await your reply.</p>
+                <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+                  <h2 style={{ fontSize: '2.25rem', fontWeight: 800, color: '#1C1917', marginBottom: '0.25rem' }}>RSVP Response</h2>
+                  <p style={{ color: '#78716C', fontWeight: 600 }}>Please confirm your attendance below</p>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   {events?.map((event) => {
                     const response = responses[event.id] || { status: 'PENDING', plusOneCount: 0 };
                     return (
-                      <div key={event.id} style={{ 
-                        background: 'rgba(255,255,255,0.03)', 
-                        padding: '1.5rem', 
-                        borderRadius: '8px',
-                        border: '1px solid rgba(255,255,255,0.05)'
-                      }}>
-                        <h4 style={{ fontSize: '1.25rem', fontFamily: 'var(--font-display)', marginBottom: '0.5rem' }}>{event.name}</h4>
+                      <div
+                        key={event.id}
+                        style={{
+                          background: '#FFFDF9',
+                          padding: '1.25rem',
+                          borderRadius: '16px',
+                          border: '2.5px solid #1C1917',
+                          boxShadow: '3px 3px 0px #1C1917',
+                        }}
+                      >
+                        <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1C1917', marginBottom: '0.4rem' }}>{event.name}</h4>
                         {event.startTime && (
-                          <p style={{ fontSize: '0.875rem', opacity: 0.6, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <Clock size={14} /> {new Date(event.startTime).toLocaleString()}
+                          <p style={{ fontSize: '0.85rem', fontWeight: 700, color: '#78716C', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <Clock size={14} /> {new Date(event.startTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
                           </p>
                         )}
 
-                        <div style={{ display: 'flex', gap: '1rem' }}>
+                        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                           {['ATTENDING', 'DECLINED'].map((status) => {
                             const isSelected = response.status === status;
                             const isAttending = status === 'ATTENDING';
                             return (
-                              <button 
-                                key={status} 
-                                onClick={() => setResponses(prev => ({ ...prev, [event.id]: { ...prev[event.id], status } }))}
+                              <button
+                                key={status}
+                                type="button"
+                                onClick={() => setResponses((prev) => ({ ...prev, [event.id]: { ...prev[event.id], status } }))}
                                 style={{
-                                  flex: 1, 
-                                  padding: '1rem', 
-                                  borderRadius: '4px',
-                                  border: `1px solid ${isSelected ? '#d4af37' : 'rgba(255,255,255,0.2)'}`,
-                                  background: isSelected ? 'rgba(212, 175, 55, 0.1)' : 'transparent',
-                                  color: isSelected ? '#d4af37' : '#fff',
-                                  cursor: 'pointer', 
-                                  fontWeight: 600, 
-                                  display: 'flex', 
-                                  alignItems: 'center', 
-                                  justifyContent: 'center', 
-                                  gap: '8px',
-                                  transition: 'all 0.3s ease',
+                                  flex: 1,
+                                  padding: '0.85rem',
+                                  borderRadius: '12px',
+                                  border: '2.5px solid #1C1917',
+                                  background: isSelected ? (isAttending ? '#06D6A0' : '#FF6584') : '#FFFFFF',
+                                  color: isSelected ? '#FFFFFF' : '#1C1917',
+                                  boxShadow: isSelected ? '3px 3px 0px #1C1917' : '2px 2px 0px #1C1917',
+                                  cursor: 'pointer',
+                                  fontWeight: 700,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  gap: '6px',
+                                  fontSize: '0.875rem',
                                 }}
                               >
-                                {isAttending ? <Check size={18} /> : <X size={18} />}
+                                {isAttending ? <Check size={16} /> : <X size={16} />}
                                 {isAttending ? 'Joyfully Accept' : 'Regretfully Decline'}
                               </button>
                             );
@@ -169,76 +183,95 @@ export default function RSVPOverlay({ events, rsvps, token, guest, onUpdate }) {
                         </div>
 
                         {response.status === 'ATTENDING' && guest?.plusOneAllowed && (
-                          <motion.div 
-                            initial={{ opacity: 0, height: 0 }} 
-                            animate={{ opacity: 1, height: 'auto' }}
-                            style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}
-                          >
-                            <label style={{ fontSize: '0.875rem', opacity: 0.8 }}>Additional Guests (Plus ones):</label>
-                            <input 
-                              type="number" 
-                              min="0" 
-                              max="5" 
+                          <div style={{ marginTop: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                            <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1C1917' }}>Plus One Count:</label>
+                            <input
+                              type="number"
+                              min="0"
+                              max="5"
                               value={response.plusOneCount || 0}
-                              onChange={(e) => setResponses(prev => ({
-                                ...prev, [event.id]: { ...prev[event.id], plusOneCount: parseInt(e.target.value) || 0 }
-                              }))}
-                              style={{ 
-                                width: '80px', padding: '8px 12px', textAlign: 'center',
-                                background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.2)',
-                                color: '#fff', borderRadius: '4px', outline: 'none'
-                              }} 
+                              onChange={(e) =>
+                                setResponses((prev) => ({
+                                  ...prev,
+                                  [event.id]: { ...prev[event.id], plusOneCount: parseInt(e.target.value) || 0 },
+                                }))
+                              }
+                              style={{
+                                width: '70px',
+                                padding: '6px 10px',
+                                textAlign: 'center',
+                                background: '#FFFFFF',
+                                border: '2px solid #1C1917',
+                                color: '#1C1917',
+                                borderRadius: '8px',
+                                fontWeight: 700,
+                                outline: 'none',
+                              }}
                             />
-                          </motion.div>
+                          </div>
                         )}
                       </div>
                     );
                   })}
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '1rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
                     <div>
-                      <label style={{ display: 'block', marginBottom: '0.5rem', opacity: 0.8, fontSize: '0.875rem' }}>Dietary Restrictions</label>
-                      <input 
-                        type="text" 
+                      <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: 700, fontSize: '0.85rem', color: '#1C1917' }}>Dietary Restrictions</label>
+                      <input
+                        type="text"
                         placeholder="Vegetarian, allergies, etc."
-                        value={dietary} 
+                        value={dietary}
                         onChange={(e) => setDietary(e.target.value)}
                         style={{
-                          width: '100%', padding: '1rem', background: 'rgba(0,0,0,0.3)',
-                          border: '1px solid rgba(255,255,255,0.2)', color: '#fff', borderRadius: '4px', outline: 'none'
+                          width: '100%',
+                          padding: '0.85rem',
+                          background: '#FFFFFF',
+                          border: '2.5px solid #1C1917',
+                          color: '#1C1917',
+                          borderRadius: '12px',
+                          boxShadow: '3px 3px 0px #1C1917',
+                          fontWeight: 600,
+                          outline: 'none',
                         }}
                       />
                     </div>
+
                     <div>
-                      <label style={{ display: 'block', marginBottom: '0.5rem', opacity: 0.8, fontSize: '0.875rem' }}>Notes for the Couple</label>
-                      <textarea 
-                        placeholder="Any message for the happy couple..."
-                        value={notes} 
-                        onChange={(e) => setNotes(e.target.value)} 
+                      <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: 700, fontSize: '0.85rem', color: '#1C1917' }}>Notes for the Couple</label>
+                      <textarea
+                        placeholder="Best wishes for the happy couple..."
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}
                         rows={3}
                         style={{
-                          width: '100%', padding: '1rem', background: 'rgba(0,0,0,0.3)',
-                          border: '1px solid rgba(255,255,255,0.2)', color: '#fff', borderRadius: '4px', outline: 'none', resize: 'vertical'
+                          width: '100%',
+                          padding: '0.85rem',
+                          background: '#FFFFFF',
+                          border: '2.5px solid #1C1917',
+                          color: '#1C1917',
+                          borderRadius: '12px',
+                          boxShadow: '3px 3px 0px #1C1917',
+                          fontWeight: 600,
+                          outline: 'none',
+                          resize: 'vertical',
                         }}
                       />
                     </div>
                   </div>
 
-                  <button 
-                    onClick={handleSubmit} 
+                  <button
+                    onClick={handleSubmit}
                     disabled={submitting}
+                    className="btn btn-primary"
                     style={{
-                      width: '100%', padding: '1.25rem', marginTop: '1rem',
-                      background: '#d4af37',
-                      border: 'none', borderRadius: '4px', color: '#000', fontWeight: 600, fontSize: '1rem',
-                      cursor: submitting ? 'not-allowed' : 'pointer',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
-                      transition: 'transform 0.2s'
+                      width: '100%',
+                      padding: '0.95rem',
+                      fontSize: '1rem',
+                      justifyContent: 'center',
+                      marginTop: '0.5rem',
                     }}
-                    onMouseOver={e => !submitting && (e.currentTarget.style.transform = 'scale(1.02)')}
-                    onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
                   >
-                    {submitting ? 'Sending...' : 'Send RSVP'}
+                    {submitting ? 'Submitting...' : 'Send RSVP Response'}
                     {!submitting && <Send size={18} />}
                   </button>
                 </div>

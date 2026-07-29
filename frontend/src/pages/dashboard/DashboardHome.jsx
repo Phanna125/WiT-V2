@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Calendar, DollarSign, Image, Mic, TrendingUp, TrendingDown, Clock } from 'lucide-react';
 import { useWeddingStore } from '../../store/useStore';
+import WeddingPlanCanvas from '../../components/WeddingPlanCanvas';
+import AnnouncementsManager from './components/AnnouncementsManager';
 
 export default function DashboardHome() {
   const { currentWedding, stats, fetchStats } = useWeddingStore();
@@ -35,8 +37,13 @@ export default function DashboardHome() {
     <div>
       <motion.h2 initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
         style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 500, marginBottom: 'var(--space-xl)', color: 'var(--text-primary)' }}>
-        Wedding Overview
+        Wedding Overview & Plan Builder
       </motion.h2>
+
+      {/* Full & Powerful Interactive Wedding Plan Canvas */}
+      <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+        <WeddingPlanCanvas />
+      </motion.div>
 
       {/* Stat Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-lg)', marginBottom: 'var(--space-2xl)' }}>
@@ -49,6 +56,9 @@ export default function DashboardHome() {
           </motion.div>
         ))}
       </div>
+
+      {/* Live Couple Announcements Broadcast Manager */}
+      <AnnouncementsManager />
 
       {/* Budget Overview */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-lg)', marginBottom: 'var(--space-2xl)' }}>

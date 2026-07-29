@@ -3,9 +3,10 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Home, Users, Calendar, DollarSign, LayoutGrid, Megaphone,
-  Image, CreditCard, LogOut, Menu, X, ChevronDown, Plus, Settings
+  Image, CreditCard, LogOut, Menu, X, ChevronDown, Plus, Settings, Camera
 } from 'lucide-react';
 import { useAuthStore, useWeddingStore } from '../../store/useStore';
+import CreateWeddingCanvasWizard from '../../components/CreateWeddingCanvasWizard';
 
 const navItems = [
   { path: '/dashboard', icon: Home, label: 'Overview', end: true },
@@ -14,13 +15,16 @@ const navItems = [
   { path: '/dashboard/budget', icon: DollarSign, label: 'Budget' },
   { path: '/dashboard/seating', icon: LayoutGrid, label: 'Seating' },
   { path: '/dashboard/announcements', icon: Megaphone, label: 'Announcements' },
+  { path: '/dashboard/albums', icon: Camera, label: 'Love Story Albums' },
   { path: '/dashboard/media', icon: Image, label: 'Media' },
   { path: '/dashboard/payments', icon: CreditCard, label: 'Payments' },
+  { path: '/dashboard/settings', icon: Settings, label: 'Wedding Settings' },
 ];
 
 export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showWeddingModal, setShowWeddingModal] = useState(false);
+  const [isCartoonMode, setIsCartoonMode] = useState(true);
   const { user, logout } = useAuthStore();
   const { weddings, currentWedding, fetchWeddings, fetchWedding, createWedding } = useWeddingStore();
   const navigate = useNavigate();
@@ -42,7 +46,7 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <div className={isCartoonMode ? 'cartoon-dashboard' : ''} style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-primary)' }}>
       {/* Sidebar */}
       <aside style={{
         width: '260px', background: 'var(--bg-secondary)', borderRight: '1px solid var(--border-color)',
@@ -54,10 +58,20 @@ export default function DashboardLayout() {
         {/* Logo */}
         <div style={{ padding: 'var(--space-xl)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
-            <img src="/logo.png" alt="WedPlan Logo" style={{ height: '30px', width: 'auto', objectFit: 'contain' }} />
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-              WedPlan
-            </span>
+            <img
+              src="/logo.png"
+              alt="WiT Cartoon Logo"
+              style={{
+                height: '42px',
+                width: 'auto',
+                objectFit: 'contain',
+                borderRadius: '10px',
+                border: '2.5px solid #1C1917',
+                boxShadow: '3px 3px 0px #1C1917',
+                background: '#FFFFFF',
+                padding: '2px 6px',
+              }}
+            />
           </div>
         </div>
 
@@ -127,7 +141,15 @@ export default function DashboardLayout() {
             </h1>
           </div>
 
-          <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-md)' }}>
+            <button
+              onClick={() => setIsCartoonMode(!isCartoonMode)}
+              className="cartoon-toggle-btn"
+              title="Toggle Cartoon / Classic Theme"
+            >
+              <Settings size={16} /> {isCartoonMode ? 'Cartoon Theme: ON' : 'Classic Theme'}
+            </button>
+
             {weddings.length === 0 && (
               <button className="btn btn-primary btn-sm" onClick={() => setShowWeddingModal(true)}>
                 <Plus size={16} /> New Wedding
@@ -146,10 +168,10 @@ export default function DashboardLayout() {
         </div>
       </main>
 
-      {/* Create Wedding Modal */}
+      {/* Create Wedding Interactive Canvas Wizard */}
       <AnimatePresence>
         {showWeddingModal && (
-          <CreateWeddingModal onClose={() => setShowWeddingModal(false)} onCreate={handleCreateWedding} />
+          <CreateWeddingCanvasWizard onClose={() => setShowWeddingModal(false)} onCreate={handleCreateWedding} />
         )}
       </AnimatePresence>
 

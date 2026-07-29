@@ -17,6 +17,8 @@ import SeatingChart from './pages/dashboard/SeatingChart';
 import AnnouncementBoard from './pages/dashboard/AnnouncementBoard';
 import MediaGallery from './pages/dashboard/MediaGallery';
 import PaymentSetup from './pages/dashboard/PaymentSetup';
+import PreWeddingAlbumManager from './pages/dashboard/components/PreWeddingAlbumManager';
+import WeddingSettings from './pages/dashboard/WeddingSettings';
 
 // Guest Portal Pages
 import GuestPortal from './pages/guest/GuestPortal';
@@ -55,6 +57,8 @@ function App() {
           <Route path="announcements" element={<AnnouncementBoard />} />
           <Route path="media" element={<MediaGallery />} />
           <Route path="payments" element={<PaymentSetup />} />
+          <Route path="albums" element={<PreWeddingAlbumManager />} />
+          <Route path="settings" element={<WeddingSettings />} />
         </Route>
 
         {/* Landing Page */}

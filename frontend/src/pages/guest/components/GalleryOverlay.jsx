@@ -30,84 +30,110 @@ export default function GalleryOverlay({ wedding, guest }) {
   };
 
   return (
-    <section style={{
-      minHeight: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '4rem 1rem',
-      position: 'relative',
-      zIndex: 10,
-    }}>
-      <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-        <motion.h2 
+    <section
+      style={{
+        minHeight: '80vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '4rem 1rem',
+        position: 'relative',
+        zIndex: 10,
+        fontFamily: "'Fredoka', 'Outfit', sans-serif",
+      }}
+    >
+      <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--overlay-font-size-title, 2.5rem)', color: '#fff', marginBottom: '0.5rem', textShadow: '0 2px 10px rgba(0,0,0,0.2)' }}
+          style={{ fontSize: '2.25rem', fontWeight: 800, color: '#1C1917', marginBottom: '0.25rem' }}
         >
-          Shared Memories
+          Shared Photo Memories
         </motion.h2>
-        <p style={{ color: '#fff', opacity: 0.8 }}>Upload your favorite moments from today</p>
+        <p style={{ color: '#4A4A4A', fontWeight: 600 }}>Upload your favorite wedding moments</p>
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
         onClick={() => !uploading && fileInputRef.current?.click()}
         style={{
-          background: 'rgba(255, 255, 255, 0.05)',
-          backdropFilter: 'blur(20px)',
-          border: '2px dashed rgba(255,255,255,0.2)',
-          borderRadius: '32px',
-          padding: 'var(--overlay-padding-timeline, 4rem 2rem)',
+          background: '#FFFFFF',
+          border: '3.5px dashed #1C1917',
+          borderRadius: '24px',
+          padding: '3.5rem 2rem',
           textAlign: 'center',
-          maxWidth: '600px',
+          maxWidth: '560px',
           width: '100%',
-          color: '#fff',
+          color: '#1C1917',
           cursor: uploading ? 'default' : 'pointer',
-          transition: 'all 0.3s ease',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
+          boxShadow: '6px 6px 0px #1C1917',
         }}
-        onMouseOver={e => !uploading && (e.currentTarget.style.background = 'rgba(255,255,255,0.1)')}
-        onMouseOut={e => !uploading && (e.currentTarget.style.background = 'rgba(255,255,255,0.05)')}
       >
-        <input ref={fileInputRef} type="file" accept="image/*,video/*" multiple
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*,video/*"
+          multiple
           onChange={(e) => handleFiles(Array.from(e.target.files))}
-          style={{ display: 'none' }} />
+          style={{ display: 'none' }}
+        />
 
         {uploading ? (
           <div>
             <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2, ease: 'linear' }}>
-              <Upload size={48} opacity={0.8} style={{ margin: '0 auto 1.5rem' }} />
+              <Upload size={44} color="#FF6584" style={{ margin: '0 auto 1.25rem' }} />
             </motion.div>
-            <p style={{ fontSize: '1.25rem', fontWeight: 600 }}>Uploading beautiful memories...</p>
+            <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1C1917' }}>Uploading memories...</p>
           </div>
         ) : (
           <div>
-            <Camera size={48} opacity={0.8} style={{ margin: '0 auto 1.5rem' }} />
-            <p style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '0.5rem' }}>Tap to upload or drag & drop</p>
-            <p style={{ opacity: 0.6, fontSize: '0.875rem' }}>High quality photos and videos are welcome</p>
+            <div
+              style={{
+                width: '64px',
+                height: '64px',
+                background: '#FFD166',
+                border: '3px solid #1C1917',
+                boxShadow: '3px 3px 0px #1C1917',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 1.25rem',
+              }}
+            >
+              <Camera size={28} color="#1C1917" />
+            </div>
+            <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1C1917', marginBottom: '0.4rem' }}>Tap to upload or drag photos here</p>
+            <p style={{ color: '#78716C', fontSize: '0.85rem', fontWeight: 700 }}>High-resolution photos & videos welcomed</p>
           </div>
         )}
       </motion.div>
 
       {uploadCount > 0 && (
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }} 
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          style={{ 
-            marginTop: '2rem', background: 'rgba(76,175,80,0.2)', 
-            border: '1px solid rgba(76,175,80,0.3)', borderRadius: '30px', 
-            padding: '12px 24px', color: '#fff', display: 'flex', alignItems: 'center', gap: '8px'
+          style={{
+            marginTop: '1.5rem',
+            background: '#06D6A0',
+            border: '2.5px solid #1C1917',
+            boxShadow: '3px 3px 0px #1C1917',
+            borderRadius: '12px',
+            padding: '10px 20px',
+            color: '#FFFFFF',
+            fontWeight: 800,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
           }}
         >
-          <CheckCheck size={18} color="#4caf50" /> 
-          {uploadCount} file{uploadCount !== 1 ? 's' : ''} uploaded successfully!
+          <CheckCheck size={18} /> {uploadCount} photo{uploadCount !== 1 ? 's' : ''} uploaded successfully!
         </motion.div>
       )}
     </section>
